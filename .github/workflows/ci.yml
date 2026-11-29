@@ -23,16 +23,29 @@ jobs:
             /authcheck.py
             /requirements.txt
             /tests/
+            /weather_cli/
+            /live/
       - name: Set up Python 3.11
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.11'
+      - name: Set up Node.js 24
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: '24'
       - name: Install project dependencies
         run: |
           test ! -e .env
           python -m pip install -r requirements.txt
           python -m pip check
       - name: Check Python syntax
-        run: python -m compileall -q app.py authcheck.py tests
+        run: python -m compileall -q app.py authcheck.py tests weather_cli
       - name: Run offline unit and smoke tests
         run: python -m unittest discover -s tests -v
+
+      - name: Test the upgraded Python CLI
+        run: python -m unittest discover -s weather_cli -p 'test_*.py' -v
+      - name: Test live browser logic and controls offline
+        run: |
+          node --experimental-default-type=module live/core.test.mjs
+          node --experimental-default-type=module live/ui.test.mjs
