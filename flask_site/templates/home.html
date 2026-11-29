@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Weather Mix · Playlist generator</title><link rel="stylesheet" href="{{ url_for('static',filename='site.css') }}"><script defer src="{{ url_for('static',filename='location.js') }}"></script></head>
+<body>{% macro guard() %}<input type="hidden" name="form" value="{{ v.form }}">{% endmacro %}
+<main><header><div class="record" aria-hidden="true"></div><div><h1>Weather Mix</h1><p>Find Hindi and Bollywood tracks for the weather where you are.</p></div></header>
+{% if v.message %}<p role="alert">{{ v.message }}</p>{% endif %}
+<section><h2>Your location</h2><form method="post" action="/cities">{{ guard() }}<label for="city">City name</label><div class="row"><input id="city" name="city" placeholder="e.g. Kolkata" maxlength="120" required><button>Find city</button></div></form>
+<form id="geo" method="post" action="/weather">{{ guard() }}<input type="hidden" name="lat"><input type="hidden" name="lon"><button class="link" id="locate" type="button">Use my current location</button></form><p id="status" role="status"></p>
+{% if v.places %}<form method="post" action="/weather">{{ guard() }}<label for="place">Choose a match</label><div class="row"><select id="place" name="place">{% for place in v.places %}<option value="{{ loop.index0 }}">{{ place.label }}</option>{% endfor %}</select><button>Get weather</button></div></form>{% endif %}</section>
+{% if v.weather %}<section><h2>{{ v.label }}</h2><strong>{{ v.weather.temperature }} °C · {{ v.weather.description }}</strong><p>{{ v.weather.mood|title }} weather mood · {{ v.weather.local_time|replace('T',' ') }} local time</p></section>{% endif %}
+<section><h2>Your playlist</h2>
+<form method="post" action="/mood">{{ guard() }}
+<label for="mood">Mood preference</label><div class="row"><select name="mood" id="mood">
+<option value="weather"{% if v.preference == 'weather' %} selected{% endif %}>Match the weather</option>
+{% for mood in moods %}<option value="{{ mood }}"{% if mood == v.preference %} selected{% endif %}>{{ mood|title }}</option>{% endfor %}
+</select><button>Apply mood</button></div></form>
+<p>{% if active_mood %}Playlist mood: <strong>{{ active_mood|title }}</strong> ({{ 'from the weather' if v.preference == 'weather' else 'your choice' }}).{% else %}Choose a location to find its weather mood.{% endif %}</p>
+{% if not v.token %}<p>Connect Spotify to preview tracks. You choose when to save them.</p>{% if configured %}<form method="post" action="/connect">{{ guard() }}<button>Connect Spotify</button></form>{% else %}<p>To connect Spotify, set <code>SPOTIFY_CLIENT_ID</code> and restart the app.</p>{% endif %}
+{% elif v.weather %}<form method="post" action="/preview">{{ guard() }}<button>Preview tracks</button></form>{% else %}<p>Spotify connected. Choose a location to preview tracks.</p>{% endif %}
+{% if v.tracks %}<ol>{% for track in v.tracks %}<li><a href="https://open.spotify.com/track/{{ track.uri.split(':')[-1] }}" target="_blank" rel="noreferrer">{{ track.name }}</a> <span>{{ track.artists|join(', ') }}</span></li>{% endfor %}</ol><form method="post" action="/create">{{ guard() }}<button>Create new private playlist</button></form>{% endif %}
+{% if v.playlist %}<p><a href="{{ v.playlist.url }}" rel="noreferrer">Open your private playlist in Spotify ↗</a></p>{% endif %}</section>
+<footer>Weather by <a href="https://open-meteo.com/">Open-Meteo</a> · <a href="https://github.com/koustav24/Weather-Based-Music-Playlist-Generator">Original project by koustav24</a></footer></main></body></html>

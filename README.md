@@ -1,116 +1,44 @@
-# 🎶 Weather-Based Music Playlist Generator ( Hindi )
+# Weather Mix v2 · Weather-Based Music Playlist Generator
 
-> **Automatically curate your Spotify playlist with Hindi songs that match your city’s weather!**
+Run the Flask website locally to match Hindi and Bollywood tracks to current weather or your own mood. Search for a city or grant location access, preview the picks, then choose whether to create a new private Spotify playlist.
 
----
+## Run Flask locally
 
+From the repository root with Python 3.10 or newer, use PowerShell on Windows:
 
-This project updates your Spotify playlist with Bollywood/Hindi songs that fit the current weather in your city. The updater repeats while the Python process is running. The default interval is one hour.
-
----
-
-## ✨ Features
-
-- 🌤️ **Real-time weather detection** for your city
-- 🎵 **Smart Hindi/Bollywood song selection** based on weather mood
-- 🎧 **Automatic Spotify playlist updates**
-- ⏱️ **Runs on a schedule** (customizable interval)
-- 📝 **Playlist name & description** reflect current weather
-
----
-
-## 📋 Requirements
-
-- Python 3.11 (the version tested by CI)
-- Spotify account
-- Spotify Developer application credentials
-- OpenWeatherMap API key
-
----
-
-## 🚀 Quick Start
-
-### 1️⃣ Clone the Repository
-
-```bash
-git clone https://github.com/koustav24/Weather-Based-Music-Playlist-Generator.git
-cd Weather-Based-Music-Playlist-Generator
+```powershell
+py -3 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r flask_site/requirements.txt
+$env:SPOTIFY_CLIENT_ID = Read-Host "Public Spotify client ID"
+.\.venv\Scripts\python.exe -m flask_site
 ```
 
-### 2️⃣ Create a Virtual Environment
+On macOS or Linux:
 
-```bash
-python -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r flask_site/requirements.txt
+export SPOTIFY_CLIENT_ID='your public client ID'
+python -m flask_site
 ```
 
-### 3️⃣ Install Dependencies
+Open **http://127.0.0.1:5000/**. Register **http://127.0.0.1:5000/callback** in your Spotify app. For weather only, omit the client ID step. Flask uses Open-Meteo and Spotify PKCE, with credentials and previews held in memory. [Flask guide](flask_site/README.md)
 
-```bash
-pip install -r requirements.txt
-```
+## Browser demos and terminal options
 
-### 4️⃣ Set Up Environment Variables
+- GitHub Pages serves the [offline sample](https://koustav24.github.io/Weather-Based-Music-Playlist-Generator/) and the [browser-only live demo](https://koustav24.github.io/Weather-Based-Music-Playlist-Generator/live/). The Flask server runs separately.
+- The shared Python CLI supports a weather-only lookup with `python -m weather_cli --city "New Delhi" --country IN --weather-only`. [CLI usage and Spotify setup](weather_cli/README.md)
+- The original scheduled updater still starts with `python app.py`. In a Python 3.11 environment install `python -m pip install -r requirements.txt` and set WEATHER_API_KEY, SPOTIFY_CLIENT_ID, SPOTIFY_CLIENT_SECRET, SPOTIFY_REDIRECT_URI and PLAYLIST_ID privately in your environment. CITY and UPDATE_INTERVAL are optional. This legacy workflow uses OpenWeatherMap and **replaces tracks in the configured playlist**. The default update interval is one hour. Stop it with Ctrl+C.
 
-Create a `.env` file in the root directory and configure it as shown in the template below.
+## Offline verification
 
----
-
-## 📄 `.env` File Template
-
-```plaintext
-# Spotify API Credentials
-SPOTIFY_CLIENT_ID=your_spotify_client_id
-SPOTIFY_CLIENT_SECRET=your_spotify_client_secret
-
-# OpenWeatherMap API Key
-WEATHER_API_KEY=your_openweather_api_key
-
-# App Configuration
-SPOTIFY_REDIRECT_URI=your_registered_callback_url
-PLAYLIST_ID=your_spotify_playlist_id
-CITY=Rohtak
-UPDATE_INTERVAL=3600
-```
-
-> ⚠️ **Important**: Never share your `.env` file or API credentials publicly.
-
----
-
-## 🏃‍♂️ Running the App
-
-1. **Start the Application**:
-    ```bash
-    python app.py
-    ```
-
-2. Spotify OAuth may open a browser the first time. Weather and update logs appear in the terminal; the project does not have a web interface.
-3. Use a playlist you own and are comfortable overwriting: the updater replaces its tracks and changes its name and description. Keep the terminal open for recurring updates; press Ctrl+C to stop.
-
----
-
-## Continuous integration
-
-[GitHub Actions](https://github.com/koustav24/Weather-Based-Music-Playlist-Generator/actions/workflows/ci.yml) checks pushes and pull requests on Python 3.11. It installs the project dependencies, checks dependency compatibility, compiles the Python files, and runs offline unit and smoke tests. Tests mock Spotify and weather responses; they need no credentials and make no playlist changes. The workflow does not deploy or start a hosted updater.
-
-Run the same offline tests locally after installing the dependencies:
-
-```bash
+```sh
+python -m pip install -r requirements.txt -r flask_site/host-requirements.txt
 python -m unittest discover -s tests -v
+python -m unittest weather_cli.test_cli flask_site.test_site flask_site.test_host -v
 ```
 
----
+[CI](https://github.com/koustav24/Weather-Based-Music-Playlist-Generator/actions/workflows/ci.yml) runs on Python 3.11 with mocked weather and Spotify calls. See the [hosted Flask settings](flask_site/HOSTING.md) for single-process HTTPS deployment.
 
-## 🤝 Contributing
-
-Contributions are welcome! Feel free to fork the repository and submit a pull request.
-
----
-
-## 📜 License
-
-This project is licensed under the [MIT License](LICENSE).
-
----
-
-Happy playlist generating! 🎵
+Original project by [koustav24](https://github.com/koustav24/Weather-Based-Music-Playlist-Generator). [MIT License](LICENSE)

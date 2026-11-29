@@ -23,6 +23,8 @@ jobs:
             /authcheck.py
             /requirements.txt
             /tests/
+            /weather_cli/
+            /flask_site/
       - name: Set up Python 3.11
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
@@ -30,9 +32,12 @@ jobs:
       - name: Install project dependencies
         run: |
           test ! -e .env
-          python -m pip install -r requirements.txt
+          python -m pip install -r requirements.txt -r flask_site/host-requirements.txt
           python -m pip check
       - name: Check Python syntax
-        run: python -m compileall -q app.py authcheck.py tests
+        run: python -m compileall -q app.py authcheck.py tests weather_cli flask_site
       - name: Run offline unit and smoke tests
-        run: python -m unittest discover -s tests -v
+        run: |
+          python -m unittest discover -s tests -v
+          python -m unittest weather_cli.test_cli flask_site.test_site flask_site.test_host -v
+          python -m weather_cli --help
