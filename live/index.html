@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://api.open-meteo.com https://geocoding-api.open-meteo.com https://accounts.spotify.com https://api.spotify.com; base-uri 'none'; form-action 'none'">
+  <meta name="spotify-client-id" content="b64cc448fc474e15a0e1148dc3debe69">
+  <title>Monsoon Mix | Live Weather Playlist</title>
+  <link rel="stylesheet" href="./live.css">
+  <script type="module" src="./live.js"></script>
+</head>
+<body>
+<main>
+  <header><a class="wordmark" href="../">MONSOON MIX</a><span class="badge">LIVE WEATHER</span></header>
+  <section class="hero">
+    <p class="eyebrow">WEATHER × HINDI MUSIC</p>
+    <h1>Your sky.<br><em>Your mix.</em></h1>
+    <p>Check current conditions, preview a Hindi music mix, then decide whether to save it as a new private Spotify playlist.</p>
+    <a href="../">Try the offline demo instead</a>
+  </section>
+  <div class="grid">
+    <section class="card" aria-labelledby="weather-heading">
+      <p class="eyebrow">01 / LIVE CONDITIONS</p>
+      <h2 id="weather-heading">Find your weather</h2>
+      <p class="sub">Location is optional. If you use it, this site rounds your coordinates to 0.1° before sending them to Open-Meteo. Nothing is saved locally.</p>
+      <button type="button" id="device" disabled>Use my location</button>
+      <form id="city-form">
+        <label for="city">Or enter a city</label>
+        <div class="search"><input id="city" name="city" type="search" maxlength="80" placeholder="e.g. Delhi" required><button id="city-search" disabled>Find</button></div>
+      </form>
+      <div id="city-results" aria-label="Matching places"></div>
+      <div id="weather" class="summary" hidden></div>
+      <p class="foot">Weather and city lookup: <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>. Current conditions are model estimates.</p>
+    </section>
+    <section class="card" aria-labelledby="spotify-heading">
+      <p class="eyebrow">02 / SEARCH AND SAVE</p>
+      <h2 id="spotify-heading">Build your mix</h2>
+      <p class="sub">Connect Spotify to search its catalog. Preview the mix before creating a private playlist. No existing playlists are changed.</p>
+      <div class="row">
+        <button type="button" id="connect" disabled>Connect Spotify</button>
+        <button type="button" id="disconnect" disabled hidden>Disconnect</button>
+        <button type="button" id="preview" disabled>Preview tracks</button>
+      </div>
+      <p class="foot" id="spotify-status"></p>
+      <ol id="tracks" aria-label="Preview tracks"></ol>
+      <button type="button" id="create" class="primary" disabled>Create private playlist</button>
+      <div id="result" aria-live="polite"></div>
+    </section>
+  </div>
+  <p id="status" class="status" role="status" aria-live="polite"></p>
+  <footer>This academic demo uses rule-based weather-to-mood mapping and Hindi-track hints. It is not affiliated with Spotify. Account access depends on the Spotify developer app’s permissions. <a href="https://www.spotify.com/" rel="noopener noreferrer">Spotify</a>.</footer>
+  <noscript>This live demo needs JavaScript.</noscript>
+</main>
+</body>
+</html>
