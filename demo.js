@@ -14,7 +14,7 @@ function show(scene) {
   get("scene").textContent = scene.label;
   get("subtitle").textContent = scene.subtitle;
   get("mood").textContent = scene.mood;
-  const metrics = [["Temperature", scene.temperature + " �C"], ["Cloud cover", scene.clouds + "%"], ["Rain", scene.rain + " mm"]];
+  const metrics = [["Temperature", scene.temperature + " \u00b0C"], ["Cloud cover", scene.clouds + "%"], ["Rain", scene.rain + " mm"]];
   get("conditions").replaceChildren(...metrics.map(([label, value]) => {
     const item = document.createElement("div");
     item.append(text("dt", label), text("dd", value));
