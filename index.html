@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An offline sample of the Weather-Based Music Playlist Generator.">
+  <title>Monsoon Mix | Weather Playlist Demo</title>
+  <link rel="stylesheet" href="demo.css">
+  <script defer src="fixtures.js"></script>
+  <script defer src="demo.js"></script>
+</head>
+<body>
+<main>
+  <header class="brand"><span>MONSOON MIX</span><span class="badge">OFFLINE DEMO</span></header>
+  <section class="hero">
+    <p class="eyebrow">WEATHER x HINDI MUSIC</p>
+    <h1>A playlist for<br><em>every sky.</em></h1>
+    <p class="intro">Pick a weather scene to see how the Python project matches moods and ranks Hindi-music examples.</p>
+  </section>
+  <section class="controls" aria-labelledby="weather-heading">
+    <h2 id="weather-heading">Choose a sample scene</h2>
+    <div class="scene-options" id="scenes"></div>
+  </section>
+  <section class="results" id="results" aria-label="Selected scene results" aria-live="polite">
+    <article class="forecast">
+      <p class="eyebrow">01 / WEATHER TO MOOD</p>
+      <h2 id="scene"></h2>
+      <p id="subtitle" class="secondary"></p>
+      <dl id="conditions"></dl>
+      <p class="mood">Matched mood: <strong id="mood"></strong></p>
+      <p class="caption">Example search terms</p>
+      <ul id="keywords"></ul>
+    </article>
+    <article class="mix">
+      <p class="eyebrow">02 / FILTER AND RANK</p>
+      <h2>Sample mix</h2>
+      <p class="secondary">Fictional tracks, ranked by the original Python logic.</p>
+      <ol id="tracks"></ol>
+    </article>
+  </section>
+  <footer>Weather and tracks are simulated. No audio plays, and no live weather or Spotify accounts are accessed. <a href="https://github.com/koustav24/Weather-Based-Music-Playlist-Generator">Original Python project by koustav24</a>.</footer>
+  <noscript>This demonstration needs JavaScript to switch between sample scenes.</noscript>
+</main>
+</body>
+</html>
