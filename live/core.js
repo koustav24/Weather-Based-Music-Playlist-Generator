@@ -187,7 +187,7 @@ export async function finishSpotify({clientId, callback, storage, fetcher=fetch}
   if (callback.has("error")) throw Error("Spotify sign-in was not approved.");
   if (!callback.get("code")) throw Error("Spotify didn't return a sign-in code.");
   const result = await fetcher("https://accounts.spotify.com/api/token", {
-    method: "POST", headers: {"Content-Type":"application/x-www-form-urlencoded"},
+    method: "POST", redirect:"error", signal:AbortSignal.timeout(15000), headers: {"Content-Type":"application/x-www-form-urlencoded"},
     body: new URLSearchParams({ client_id:clientId, grant_type:"authorization_code",
       code:callback.get("code"), redirect_uri:REDIRECT, code_verifier:saved.verifier })
   });
@@ -270,7 +270,7 @@ export function rankTracks(items, max=25) {
 
 async function spotify(path, token, fetcher, options) {
   const response = await fetcher(new URL(path,BASE), {
-    ...options, headers: {Authorization:"Bearer "+token,...options?.headers}
+    ...options, redirect:"error", signal:AbortSignal.timeout(15000), headers: {Authorization:"Bearer "+token,...options?.headers}
   });
   if (!response.ok) {
     const err = Error(response.status===401?"Spotify session expired. Reconnect before continuing.":
@@ -296,7 +296,7 @@ export async function previewTracks(weather, token, fetcher=fetch) {
 export async function createPlaylist({weather, tracks, token, fetcher=fetch}) {
   const uris = [...new Set(tracks.map(t=>t.uri).filter(validUri))].slice(0,25);
   if (!uris.length) throw Error("Preview at least one song first.");
-  const name = ("Monsoon Mix · "+weather.mood+" · "+weather.label).slice(0,90);
+  const name = ("Monsoon Mix · "+weather.mood).slice(0,90);
   const body = JSON.stringify({name,public:false,description:("Weather-inspired Hindi selections for "+weather.mood+".").slice(0,180)});
   const headers = {"Content-Type":"application/json"};
   let playlist;
