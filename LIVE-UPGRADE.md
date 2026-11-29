@@ -15,6 +15,6 @@ Use the four runtime files in `live/`; do not publish the tests or repository ro
 ```sh
 python -m unittest discover -s tests -v
 python -m unittest discover -s weather_cli -p 'test_*.py' -v
-node --experimental-default-type=module live/core.test.mjs
-node --experimental-default-type=module live/ui.test.mjs
+node live/core.test.mjs
+node live/ui.test.mjs
 ```
